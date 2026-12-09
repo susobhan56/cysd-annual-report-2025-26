@@ -182,10 +182,10 @@ svg.folk { overflow: visible; }
 .bar-in { max-width: var(--max); margin: 0 auto; padding: 10px var(--gut); display: flex; align-items: center; gap: 18px; transition: padding .3s ease; }
 .bar.is-scrolled .bar-in { padding-top: 6px; padding-bottom: 6px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; flex: none; }
-.brand-logo { display: grid; place-items: center; background: #fffaf0; border-radius: 12px; padding: 4px 7px; height: 54px;
-  box-shadow: 0 0 0 1px var(--line), 0 6px 14px -10px rgba(43,29,19,.6); transition: height .3s ease, transform .3s ease; }
-.brand-logo img { height: 100%; width: auto; }
-.bar.is-scrolled .brand-logo { height: 44px; }
+.brand-logo { display: block; flex: none; background: #fffaf0; border-radius: 12px; padding: 4px 7px; line-height: 0;
+  box-shadow: 0 0 0 1px var(--line), 0 6px 14px -10px rgba(43,29,19,.6); transition: transform .3s ease; }
+.brand-logo img { height: 46px; width: auto; max-width: none; transition: height .3s ease; }
+.bar.is-scrolled .brand-logo img { height: 36px; }
 .brand:hover .brand-logo { transform: rotate(-3deg); }
 .brand-text { display: flex; flex-direction: column; line-height: 1; padding-left: 12px; border-left: 2px dotted var(--line); }
 .brand-kicker { font: 600 11px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
@@ -221,7 +221,7 @@ svg.folk { overflow: visible; }
 @media (max-width: 640px) { .btn-dl span { display: none; } .btn-dl { width: 42px; height: 42px; padding: 0; justify-content: center; } .btn-dl svg { margin: 0; } }
 @media (max-width: 480px) {
   .bar-in { gap: 10px; }
-  .brand { gap: 9px; } .brand-logo { height: 44px; padding: 3px 6px; } .bar.is-scrolled .brand-logo { height: 38px; }
+  .brand { gap: 9px; } .brand-logo { padding: 3px 6px; } .brand-logo img { height: 38px; } .bar.is-scrolled .brand-logo img { height: 32px; }
   .brand-text { padding-left: 9px; } .brand-kicker { font-size: 9.5px; letter-spacing: .12em; } .brand-year { font-size: 18px; } .brand-sun { display: none; }
   .bar-tools { gap: 6px; } .tool-pill .icon-btn { width: 32px; height: 32px; } .btn-dl { width: 38px; height: 38px; }
 }
