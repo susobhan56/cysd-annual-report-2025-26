@@ -676,22 +676,36 @@
       el.classList.remove('rv', 'rv-up', 'rv-left', 'rv-zoom', 'rv-in');
       el.style.removeProperty('--rv-d');
     }
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        el.classList.add('rv-in');
-        rio.unobserve(el);
-        var d = parseFloat(el.style.getPropertyValue('--rv-d')) || 0;
-        setTimeout(function () { settle(el); }, 1100 + d);
+    var pending = seen.slice();
+    function reveal(el) {
+      el.classList.add('rv-in');
+      var d = parseFloat(el.style.getPropertyValue('--rv-d')) || 0;
+      setTimeout(function () { settle(el); }, 1100 + d);
+    }
+    // reveal whatever has reached the lower part of the screen, or is already above it
+    function check() {
+      var edge = window.innerHeight * 0.94;
+      pending = pending.filter(function (el) {
+        if (el.closest('details:not([open])')) return true;
+        var r = el.getBoundingClientRect();
+        if (r.top < edge) { reveal(el); return false; }
+        return true;
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+      if (!pending.length) { window.removeEventListener('scroll', onMove); window.removeEventListener('resize', onMove); }
+    }
+    var last = 0, trail = 0;
+    function onMove() {
+      var now = Date.now();
+      if (now - last > 90) { last = now; check(); }
+      clearTimeout(trail); trail = setTimeout(check, 120);
+    }
     root.classList.add('rv-on');
-    seen.forEach(function (el) { rio.observe(el); });
-    // jumping from the index or menu: show what is already above the fold at once
-    window.addEventListener('hashchange', function () {
-      seen.forEach(function (el) { if (el.classList.contains('rv') && el.getBoundingClientRect().bottom < 0) settle(el); });
-    });
+    window.addEventListener('scroll', onMove, { passive: true });
+    window.addEventListener('resize', onMove);
+    document.addEventListener('toggle', onMove, true);   // the resource centres list opening
+    check();
+    // safety net: nothing stays hidden if the page is printed or motion is paused
+    window.addEventListener('beforeprint', function () { pending.forEach(reveal); pending = []; });
   })();
 
   /* ── pictures fade in as they finish loading ── */
