@@ -53,9 +53,10 @@
   --ecological-ink: #2d6a33;
   --institutional-ink: #13606a;
 
-  --display: 'Baloo Bhaina 2', system-ui, sans-serif;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --text: 'Instrument Sans', 'Baloo Bhaina 2', system-ui, sans-serif;
+  --display: 'Eczar', Georgia, serif;
+  --serif: 'Spectral', Georgia, serif;
+  --text: 'Mukta', system-ui, sans-serif;
+  --ui: 'Mukta', system-ui, sans-serif;
 
   --gut: clamp(16px, 4.5vw, 64px);
   --max: 1200px;
@@ -182,10 +183,10 @@ svg.folk { overflow: visible; }
 .bar-in { max-width: 1340px; margin: 0 auto; padding: 10px var(--gut); display: flex; align-items: center; gap: 16px; transition: padding .3s ease; }
 .bar.is-scrolled .bar-in { padding-top: 6px; padding-bottom: 6px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; flex: none; }
-.brand-logo { display: block; flex: none; background: #fffaf0; border-radius: 12px; padding: 4px 7px; line-height: 0;
+.brand-logo { display: block; flex: none; background: #fffaf0; border-radius: 14px; padding: 5px 10px; line-height: 0;
   box-shadow: 0 0 0 1px var(--line), 0 6px 14px -10px rgba(43,29,19,.6); transition: transform .3s ease; }
-.brand-logo img { height: 46px; width: auto; max-width: none; transition: height .3s ease; }
-.bar.is-scrolled .brand-logo img { height: 36px; }
+.brand-logo img { height: 64px; width: auto; max-width: none; transition: height .3s ease; }
+.bar.is-scrolled .brand-logo img { height: 50px; }
 .brand:hover .brand-logo { transform: rotate(-3deg); }
 .brand-text { display: flex; flex-direction: column; line-height: 1; padding-left: 12px; border-left: 2px dotted var(--line); }
 .brand-kicker { font: 600 11px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); margin-bottom: 4px; }
@@ -221,11 +222,10 @@ svg.folk { overflow: visible; }
 @media (max-width: 640px) { .btn-dl span { display: none; } .btn-dl { width: 42px; height: 42px; padding: 0; justify-content: center; } .btn-dl svg { margin: 0; } }
 @media (max-width: 480px) {
   .bar-in { gap: 10px; }
-  .brand { gap: 9px; } .brand-logo { padding: 3px 6px; } .brand-logo img { height: 38px; } .bar.is-scrolled .brand-logo img { height: 32px; }
+  .brand { gap: 9px; } .brand-logo { padding: 4px 8px; } .brand-logo img { height: 50px; } .bar.is-scrolled .brand-logo img { height: 42px; }
   .brand-text { padding-left: 9px; } .brand-kicker { font-size: 9.5px; letter-spacing: .12em; } .brand-year { font-size: 18px; } .brand-sun { display: none; }
   .bar-tools { gap: 6px; } .tool-pill .icon-btn { width: 32px; height: 32px; } .btn-dl { width: 38px; height: 38px; }
 }
-@media (max-width: 360px) { .brand-text { display: none; } }
 
 /* ── hero: the mud wall ──────────────────────────────── */
 .hero { position: relative; overflow: hidden; }
@@ -933,8 +933,6 @@ figure { margin: 0; }
 #story-art.has-photo { height: auto; aspect-ratio: 16 / 10; max-height: 58vh; }
 
 /* cover logo */
-.hero-logo { display: inline-block; background: #fffaf0; border-radius: 18px; padding: 12px 16px 10px; margin-bottom: 22px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
-.hero-logo img { display: block; width: clamp(150px, 18vw, 210px); height: auto; }
 
 /* resource centres */
 #map .home { fill: var(--indigo); stroke: var(--card); stroke-width: 1.5; pointer-events: none; }
@@ -1001,3 +999,15 @@ figure { margin: 0; }
 @media (max-width: 1080px) { .ix-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .ix-grid { grid-template-columns: 1fr; } .ix-note { margin-bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { .ix-go, .nav a, .nav a::after, .brand-logo, .bar-in, .btn-dl { transition: none; } }
+
+/* ── type: Eczar for headings, Mukta for reading and controls, Spectral for quotes ── */
+body { font-size: 17.5px; }
+h1, h2, h3, .h2, .h3 { letter-spacing: -0.012em; }
+.hero h1 { font-weight: 800; letter-spacing: -0.02em; }
+.nav a, .btn, .tag, .ix-n, .ix-count, .centres-toggle { font-family: var(--ui); }
+.nav a { font-weight: 600; font-size: 15px; padding: 9px 12px 8px; }
+.btn { font-weight: 700; letter-spacing: .01em; padding-top: 11px; padding-bottom: 10px; }
+.btn-small { padding-top: 9px; padding-bottom: 8px; }
+.tag { font-weight: 700; letter-spacing: .04em; padding: 7px 13px 6px; }
+.label { font-family: var(--ui); font-weight: 700; letter-spacing: .16em; }
+.ix-head h3 { padding-top: 0; }
