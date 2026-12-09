@@ -55,12 +55,14 @@
 
   /* ── reading progress and the current section in the menu ── */
   var bar = $('#progress');
+  var topBar = $('.bar');
   var navLinks = $$('.nav a');
   var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); });
   function onScroll() {
     var h = document.documentElement;
     var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
     bar.style.width = (p * 100).toFixed(1) + '%';
+    topBar.classList.toggle('is-scrolled', h.scrollTop > 24);
     var cur = -1;
     sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 140) cur = i; });
     navLinks.forEach(function (a, i) { a.classList.toggle('on', i === cur); });

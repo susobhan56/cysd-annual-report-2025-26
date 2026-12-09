@@ -18,7 +18,7 @@
   try { var t = localStorage.getItem('ar-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="ar.css?v=20261209-20">
+<link rel="stylesheet" href="ar.css?v=20261209-21">
 </head>
 <body>
 
@@ -27,11 +27,14 @@
 <header class="bar" id="top">
   <div class="bar-in">
     <a class="brand" href="#top" aria-label="CYSD Annual Report 2025–26, back to top">
-      <svg class="brand-sun" data-scene="i-sun"></svg>
-      <span class="brand-mark">CYSD</span>
-      <span class="brand-sub">Annual Report 2025–26</span>
+      <span class="brand-logo"><img src="img/cysd-logo.png" alt="" width="300" height="218"></span>
+      <span class="brand-text">
+        <span class="brand-kicker">Annual Report</span>
+        <span class="brand-year"><svg class="brand-sun" data-scene="i-sun" aria-hidden="true"></svg>2025–26</span>
+      </span>
     </a>
     <nav class="nav" aria-label="Sections">
+      <a href="#index">Index</a>
       <a href="#glance">At a glance</a>
       <a href="#framework">Framework</a>
       <a href="#personal">Chapters</a>
@@ -40,19 +43,22 @@
       <a href="#governance">Governance</a>
     </nav>
     <div class="bar-tools">
-      <button class="icon-btn" id="toc-btn" type="button" aria-haspopup="dialog" aria-label="Contents">
+      <div class="tool-pill">
+      <button class="icon-btn" id="toc-btn" type="button" aria-haspopup="dialog" aria-label="Contents" title="Contents">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
       </button>
-      <button class="icon-btn" id="motion" type="button" aria-pressed="false" aria-label="Pause the moving pictures">
+      <button class="icon-btn" id="motion" type="button" aria-pressed="false" aria-label="Pause the moving pictures" title="Pause or play">
         <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
         <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
       </button>
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch light or dark" title="Light or dark">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
       </button>
-      <a class="btn btn-small" href="CYSD_Annual_Report_2025-26.pdf" download>Download PDF</a>
+      </div>
+      <a class="btn btn-small btn-dl" href="CYSD_Annual_Report_2025-26.pdf" download aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download PDF</span></a>
     </div>
   </div>
+  <div class="bar-trim" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 </header>
 
@@ -80,6 +86,66 @@
   <svg class="frieze" data-scene="frieze"></svg>
 </section>
 <div class="zig zig-ochre" aria-hidden="true"></div>
+
+<!-- ═════════ INDEX ═════════ -->
+<section class="section cream ix" id="index" aria-labelledby="index-title">
+  <div class="wrap">
+    <div class="ix-top">
+      <div>
+        <div class="tag-row"><span class="tag">Index</span></div>
+        <h2 id="index-title" class="h2">Inside this report</h2>
+      </div>
+      <p class="ix-note">25 sections in four parts. Choose any one to go straight to it.</p>
+    </div>
+    <div class="ix-grid">
+      <div class="ix-group" style="--g:var(--ochre)">
+        <div class="ix-head"><svg class="ix-ic" data-scene="i-sun" aria-hidden="true"></svg><h3>Opening</h3><span class="ix-count">6</span></div>
+        <ul>
+          <li><a href="#glance"><span class="ix-n">01</span><span class="ix-t">The year at a glance</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#message"><span class="ix-n">02</span><span class="ix-t">Message from the Member Secretary</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#journey"><span class="ix-n">03</span><span class="ix-t">The Evolutionary Journey</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#reach"><span class="ix-n">04</span><span class="ix-t">Where we work</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#centres"><span class="ix-n">05</span><span class="ix-t">Our Resource Centres</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#framework"><span class="ix-n">06</span><span class="ix-t">Community Development Framework</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="ix-group" style="--g:var(--leaf)">
+        <div class="ix-head"><svg class="ix-ic" data-scene="i-people" aria-hidden="true"></svg><h3>Key Programmatic Achievements</h3><span class="ix-count">5</span></div>
+        <ul>
+          <li><a href="#personal" style="--c:var(--personal)"><span class="ix-n">07</span><span class="ix-t">Personal Development</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#social" style="--c:var(--social)"><span class="ix-n">08</span><span class="ix-t">Social Development</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#economic" style="--c:var(--economic)"><span class="ix-n">09</span><span class="ix-t">Economic Development</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#ecological" style="--c:var(--ecological)"><span class="ix-n">10</span><span class="ix-t">Ecological Development</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#institutional" style="--c:var(--institutional)"><span class="ix-n">11</span><span class="ix-t">Institutional Development</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="ix-group" style="--g:var(--indigo)">
+        <div class="ix-head"><svg class="ix-ic" data-scene="i-spiral" aria-hidden="true"></svg><h3>Across the organisation</h3><span class="ix-count">6</span></div>
+        <ul>
+          <li><a href="#youth"><span class="ix-n">12</span><span class="ix-t">Youth Engagement for Sustainable Change</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#initiatives"><span class="ix-n">13</span><span class="ix-t">Special Initiatives</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#gender"><span class="ix-n">14</span><span class="ix-t">Gender Mainstreaming at the Organisation Level</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#reflect"><span class="ix-n">15</span><span class="ix-t">Learning from Setbacks: The Courage to Reflect</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#audits"><span class="ix-n">16</span><span class="ix-t">Social Audits</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#lecture"><span class="ix-n">17</span><span class="ix-t">Foundation Day Lecture 2026</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <div class="ix-group" style="--g:var(--mud)">
+        <div class="ix-head"><svg class="ix-ic" data-scene="i-hut" aria-hidden="true"></svg><h3>Accountability</h3><span class="ix-count">8</span></div>
+        <ul>
+          <li><a href="#people"><span class="ix-n">18</span><span class="ix-t">Organizational Processes</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#disclosure"><span class="ix-n">19</span><span class="ix-t">Institutional Disclosure</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#money"><span class="ix-n">20</span><span class="ix-t">Financial Summary</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#awards"><span class="ix-n">21</span><span class="ix-t">Awards and Recognitions</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#governance"><span class="ix-n">22</span><span class="ix-t">Governance</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#partners"><span class="ix-n">23</span><span class="ix-t">Our Partners in Change</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#media"><span class="ix-n">24</span><span class="ix-t">CYSD in Media</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+          <li><a href="#publications"><span class="ix-n">25</span><span class="ix-t">CYSD Publications 2025-26</span><span class="ix-go" aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ═════════ AT A GLANCE ═════════ -->
 <section class="section paper" id="glance" aria-labelledby="glance-title">
@@ -1912,6 +1978,7 @@
     <div class="toc-top"><h2 id="toc-title">Contents</h2><button class="icon-btn" type="button" id="toc-close" aria-label="Close contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="toc-cols">
       <div><p class="label">Opening</p><ul>
+        <li><a href="#index">Index</a></li>
         <li><a href="#glance">The year at a glance</a></li>
         <li><a href="#message">Message from the Member Secretary</a></li>
         <li><a href="#journey">The Evolutionary Journey</a></li>
@@ -1963,7 +2030,7 @@
   </div>
 </dialog>
 
-<script src="folk.js?v=20261209-20"></script>
-<script src="ar.js?v=20261209-20"></script>
+<script src="folk.js?v=20261209-21"></script>
+<script src="ar.js?v=20261209-21"></script>
 </body>
 </html>
