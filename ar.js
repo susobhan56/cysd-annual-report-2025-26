@@ -645,4 +645,60 @@
     { n: 'Investments & fixed deposits', v: 310.33, c: '--f4' },
     { n: 'Fixed assets', v: 262.25, c: '--f2' }
   ]);
+
+  /* ── smooth reveal: blocks glide up and fade in as they scroll into view ── */
+  (function () {
+    if (still || !('IntersectionObserver' in window)) return;
+    var root = document.documentElement;
+    var GROUPS = [
+      // selector, effect
+      ['.section .tag-row, .section .h2, .section .lede, .ix-note', 'up'],
+      ['.box, .ring, .groups, .ix-group, .pillar, .card, .voice, .clip, .pubs li, .logo-wall li, .board li', 'up'],
+      ['.story-card, .sub, .rtable-wrap, .meter, .disc, .card-nums, .photo-pair figure, .wide-ph, .feat-ph, .speaker-ph', 'up'],
+      ['.ch-open .ch-num, .ch-open .ch-title, .ch-open .ch-tag, .ch-open .eyebrow', 'left'],
+      ['.geo-frame, #map, #wheel, .centres-head, .lede.big', 'zoom']
+    ];
+    var seen = [];
+    GROUPS.forEach(function (g) {
+      $$(g[0]).forEach(function (el) {
+        if (seen.indexOf(el) > -1 || el.closest('dialog, .hero, .bar')) return;
+        seen.push(el);
+        el.classList.add('rv', 'rv-' + g[1]);
+      });
+    });
+    // siblings that reveal together arrive one after another
+    seen.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (s) { return s.classList.contains('rv'); });
+      var i = sibs.indexOf(el);
+      if (i > 0) el.style.setProperty('--rv-d', Math.min(i, 7) * 80 + 'ms');
+    });
+    function settle(el) {   // hand the element back to its own hover transitions
+      el.classList.remove('rv', 'rv-up', 'rv-left', 'rv-zoom', 'rv-in');
+      el.style.removeProperty('--rv-d');
+    }
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add('rv-in');
+        rio.unobserve(el);
+        var d = parseFloat(el.style.getPropertyValue('--rv-d')) || 0;
+        setTimeout(function () { settle(el); }, 1100 + d);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    root.classList.add('rv-on');
+    seen.forEach(function (el) { rio.observe(el); });
+    // jumping from the index or menu: show what is already above the fold at once
+    window.addEventListener('hashchange', function () {
+      seen.forEach(function (el) { if (el.classList.contains('rv') && el.getBoundingClientRect().bottom < 0) settle(el); });
+    });
+  })();
+
+  /* ── pictures fade in as they finish loading ── */
+  $$('main img').forEach(function (img) {
+    if (still || img.complete) return;
+    img.classList.add('img-wait');
+    img.addEventListener('load', function () { img.classList.add('img-in'); }, { once: true });
+    img.addEventListener('error', function () { img.classList.add('img-in'); }, { once: true });
+  });
 })();

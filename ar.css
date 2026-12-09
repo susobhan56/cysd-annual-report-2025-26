@@ -1011,3 +1011,69 @@ h1, h2, h3, .h2, .h3 { letter-spacing: -0.01em; font-optical-sizing: auto; }
 .tag { font-weight: 700; letter-spacing: .04em; padding: 7px 13px 6px; }
 .label { font-family: var(--ui); font-weight: 700; letter-spacing: .16em; }
 .ix-head h3 { padding-top: 0; }
+
+/* ── smooth motion ─────────────────────────────────────── */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-soft: cubic-bezier(.33, 1, .68, 1); }
+
+/* blocks glide in as they reach the screen (only once the script has marked them) */
+.rv-on .rv { opacity: 0; transition: opacity .9s var(--ease-soft) var(--rv-d, 0ms), transform 1s var(--ease-out) var(--rv-d, 0ms); }
+.rv-on .rv-up { transform: translateY(28px); }
+.rv-on .rv-left { transform: translateX(-32px); }
+.rv-on .rv-zoom { transform: scale(.95); }
+.rv-on .rv.rv-in { opacity: 1; transform: none; }
+html.still .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* the cover arrives in a gentle cascade */
+@keyframes rise-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes ring-in { from { opacity: 0; transform: scale(.88) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@keyframes bar-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+.hero-text > * { animation: rise-in 1s var(--ease-out) both; }
+.hero-text > :nth-child(1) { animation-delay: .10s; }
+.hero-text > :nth-child(2) { animation-delay: .22s; }
+.hero-text > :nth-child(3) { animation-delay: .36s; }
+.hero-text > :nth-child(4) { animation-delay: .50s; }
+.hero-text > :nth-child(5) { animation-delay: .64s; }
+.hero-ring { animation: ring-in 1.4s var(--ease-out) .25s both; }
+.bar { animation: bar-in .7s var(--ease-out) both; }
+
+/* cards lift softly under the pointer */
+.box, .card, .voice, .ix-group, .centre, .pubs li, .clip, .disc {
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out), background-color .3s ease; }
+.box:hover, .card:hover, .voice:hover, .ix-group:hover, .centre:hover, .pubs li:hover, .disc:hover {
+  transform: translateY(-4px); box-shadow: 0 22px 40px -28px rgba(43,29,19,.6); }
+.story-card { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.story-card .ph svg, .story-card .ph img { transition: transform 1.2s var(--ease-out); }
+.story-card:hover .ph svg, .story-card:hover .ph img { transform: scale(1.04); }
+.clip img { transition: transform .8s var(--ease-out); }
+.btn { transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out), filter .3s ease, background-color .3s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: .1s; }
+.nav a { transition: color .3s ease, background-color .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.ix-group a { transition: background-color .3s ease, padding-left .35s var(--ease-out); }
+.ix-group a:hover { padding-left: 12px; }
+.ix-go { transition: opacity .3s ease, transform .4s var(--ease-out); }
+
+/* pictures fade in once loaded */
+img.img-wait { opacity: 0; transition: opacity .8s var(--ease-soft); }
+img.img-wait.img-in { opacity: 1; }
+
+/* the contents and story windows open with a soft zoom */
+@keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+dialog[open] { animation: dlg-in .5s var(--ease-out); }
+dialog[open]::backdrop { animation: fade-in .4s ease; }
+
+/* the reading line moves smoothly */
+.progress span { transition: width .15s linear; }
+
+/* the resource centres list unfolds more gently */
+.centres[open] .centre-grid { animation: centres-in .6s var(--ease-out); }
+
+/* anyone who asks for less motion, or presses pause, gets a still page */
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > *, .hero-ring, .bar, dialog[open], dialog[open]::backdrop { animation: none; }
+  .box, .card, .voice, .ix-group, .centre, .pillar, .pubs li, .clip, .disc, .story-card, .btn, .ix-group a, .story-card .ph svg, .story-card .ph img { transition: none; }
+  .box:hover, .card:hover, .voice:hover, .ix-group:hover, .centre:hover, .pubs li:hover, .disc:hover, .btn:hover, .story-card:hover .ph svg, .story-card:hover .ph img { transform: none; }
+}
+html.still .hero-text > *, html.still .hero-ring, html.still .bar { animation: none; }
+@media print { .rv, img.img-wait { opacity: 1 !important; transform: none !important; } }
