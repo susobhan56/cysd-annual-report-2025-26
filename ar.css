@@ -217,7 +217,6 @@ svg.folk { overflow: visible; }
 .progress { height: 3px; position: absolute; left: 0; right: 0; bottom: 0; }
 .progress span { position: relative; display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ochre), var(--mud)); border-radius: 0 3px 3px 0; }
 .progress span::after { content: ''; position: absolute; right: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--mustard); box-shadow: 0 0 0 2px var(--cream); }
-.proto-note { margin: 0; text-align: center; font-size: 13px; padding: 6px 16px; background: var(--cream-2); color: var(--soft); }
 @media (max-width: 1260px) { .nav { display: none; } .bar-tools { margin-left: auto; } }
 @media (max-width: 640px) { .btn-dl span { display: none; } .btn-dl { width: 42px; height: 42px; padding: 0; justify-content: center; } .btn-dl svg { margin: 0; } }
 @media (max-width: 480px) {
@@ -646,7 +645,7 @@ html.still #motion .i-pause { display: none; }
 .women-note b { font: 700 30px/1 var(--display); color: var(--ch-ink); }
 
 @media print {
-  .bar, .proto-note, .arrows, .story-tools, .btn { display: none !important; }
+  .bar, .arrows, .story-tools, .btn { display: none !important; }
   .timeline { grid-auto-flow: row; overflow: visible; }
   .pillar p { display: block; }
 }
