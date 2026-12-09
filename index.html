@@ -18,7 +18,7 @@
   try { var t = localStorage.getItem('ar-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="ar.css?v=20261209-19">
+<link rel="stylesheet" href="ar.css?v=20261209-20">
 </head>
 <body>
 
@@ -200,14 +200,15 @@
     </figure>
   </div>
   <div class="wrap">
-    <div class="centres" id="centres">
-      <div class="centres-head">
-        <svg class="centres-ic" data-scene="i-hut" style="color:var(--mud)"></svg>
-        <div>
-          <p class="label">Where to find us</p>
-          <h3 class="h3">Our Resource Centres</h3>
-        </div>
-      </div>
+    <details class="centres" id="centres">
+      <summary class="centres-head">
+        <svg class="centres-ic" data-scene="i-hut" style="color:var(--mud)" aria-hidden="true"></svg>
+        <span class="centres-title">
+          <span class="label">Where to find us</span>
+          <span class="h3">Our Resource Centres</span>
+        </span>
+        <span class="centres-toggle"><span class="when-closed">Show all 13</span><span class="when-open">Hide</span></span>
+      </summary>
       <div class="centre-grid">
         <article class="centre centre-rltc" id="centre-rltc-mundaguda" data-district="Koraput">
           <h4>Rural Livelihood Training Centre(RLTC)</h4>
@@ -275,7 +276,7 @@
           <p class="centre-contact">Mob. <a href="tel:+918249417628">+91 8249417628</a><br>E-mail : <a href="mailto:swatijena@cysd.org">swatijena@cysd.org</a></p>
         </article>
       </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -1962,7 +1963,7 @@
   </div>
 </dialog>
 
-<script src="folk.js?v=20261209-19"></script>
-<script src="ar.js?v=20261209-19"></script>
+<script src="folk.js?v=20261209-20"></script>
+<script src="ar.js?v=20261209-20"></script>
 </body>
 </html>

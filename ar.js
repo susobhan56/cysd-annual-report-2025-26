@@ -350,6 +350,11 @@
     } catch (e) { $('#story-copied').textContent = url; }
   });
   if (location.hash.indexOf('#story-') === 0) openStory(location.hash.slice(7), false);
+  if (location.hash.indexOf('#centre-') === 0 && $('#centres')) {   // a link straight to one centre opens the list
+    $('#centres').open = true;
+    var deep = document.getElementById(location.hash.slice(1));
+    if (deep) deep.scrollIntoView();
+  }
 
   /* ── the district map ────────────────────────────── */
   /* Districts on the outreach map in the printed report. Names as in Orissa.geojson. */
@@ -451,6 +456,8 @@
     $$('[data-centre]', card).forEach(function (a) {
       a.addEventListener('click', function () {
         var t = document.getElementById(a.getAttribute('data-centre'));
+        var list = document.getElementById('centres');
+        if (list) list.open = true;   // the list is folded until someone opens it
         if (t) { t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); }
       });
     });
